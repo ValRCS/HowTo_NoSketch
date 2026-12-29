@@ -66,3 +66,7 @@ Before any upgrade: verify the original `/corpora` bind mount, additional binds,
 ## Next phase: guarded backups
 
 Do not stop or replace the production container until its live state, original image, corpus bind mount and deployment configuration have been backed up and independently restored in a test environment. Use [backup/README.md](backup/README.md) for **preflight**, explicit state-first backup, corpus transfer, checksum verification and security controls. The separate [backup/RESTORE.md](backup/RESTORE.md) describes the isolated restore drill and rollback gate. Neither the inventory nor the backup scripts modify the running container or compile corpora.
+
+## Parallel candidate regression tests
+
+After backup and isolated candidate setup, use the [Bonito regression harness](validation/README.md) to compare inventory, corpus schema and sizes, wordlists, concordances, frequency statistics and metadata. Start with the small pilot and verify the actual installed API dialect before full coverage. The tool uses explicit loopback-only read requests and writes private reports outside the checkout; it does not deploy or certify rollback.

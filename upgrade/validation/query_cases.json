@@ -1,0 +1,27 @@
+[
+  {
+    "id": "wordlist-prefix",
+    "kind": "wordlist",
+    "corpus": "$seed",
+    "attribute": "word",
+    "pattern": "un.*",
+    "limit": 2,
+    "min_results": 1
+  },
+  {
+    "id": "word-concordance",
+    "kind": "concordance",
+    "corpus": "$seed",
+    "cql": "[word=\"un\"]",
+    "limit": 5,
+    "min_results": 1
+  },
+  {
+    "id": "latvian-diacritics",
+    "kind": "concordance",
+    "corpus": "$seed",
+    "cql": "[word=\"Rīga\"]",
+    "limit": 5,
+    "min_results": 1
+  }
+]

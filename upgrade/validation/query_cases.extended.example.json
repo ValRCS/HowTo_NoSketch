@@ -1,0 +1,47 @@
+[
+  {
+    "id": "wordlist-prefix",
+    "kind": "wordlist",
+    "corpus": "$seed",
+    "attribute": "word",
+    "pattern": "un.*",
+    "limit": 2
+  },
+  {
+    "id": "latvian-word",
+    "kind": "concordance",
+    "corpus": "$seed",
+    "cql": "[word=\"Rīga\"]",
+    "limit": 5
+  },
+  {
+    "id": "lemma-concordance",
+    "kind": "concordance",
+    "corpus": "$seed",
+    "cql": "[lemma=\"būt\"]",
+    "limit": 5
+  },
+  {
+    "id": "bounded-multi-token-cql",
+    "kind": "concordance",
+    "corpus": "$seed",
+    "cql": "[word=\"un\"] [word=\"tad\"]",
+    "limit": 5
+  },
+  {
+    "id": "frequencies",
+    "kind": "frequency",
+    "corpus": "$seed",
+    "cql": "[word=\"un\"]",
+    "criterion": "word 1",
+    "limit": 5
+  },
+  {
+    "id": "structure-metadata",
+    "kind": "metadata",
+    "corpus": "$seed",
+    "attribute": "doc.title",
+    "pattern": "Rīg",
+    "limit": 5
+  }
+]
